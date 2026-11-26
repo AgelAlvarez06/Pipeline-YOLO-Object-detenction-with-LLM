@@ -19,8 +19,8 @@ from ultralytics import YOLO
 
 # Configuración
 SEED = 42
-TRAIN_SEQUENCES = 5
-VAL_SEQUENCES = 1
+TRAIN_SEQUENCES = 10
+VAL_SEQUENCES = 2
  
 REPO = "RL-MIND/NJU-HARD-Detection"
 
@@ -439,9 +439,9 @@ def train_model():
  
     results = model.train(
         data=str(DATA_DIR / "data.yaml"),
-        epochs=2,
+        epochs=20,
         imgsz=640,
-        batch=2,
+        batch=20,
         workers=2,
         device=0,
         project=str(RUNS_DIR),
